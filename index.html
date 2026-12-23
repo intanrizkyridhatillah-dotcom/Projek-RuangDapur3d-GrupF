@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas 3 Komputer Grafik - Dapur & Ruang Makan 3D</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+
+    <!-- TOMBOL MUNCUL / SEMBUNYIKAN SIDEBAR -->
+    <button id="btn-toggle-sidebar" type="button" title="Sembunyikan / Tampilkan Panel">
+        ☰ Sembunyikan Panel
+    </button>
+
+    <!-- SIDEBAR PENGATURAN -->
+    <div id="ui-panel">
+        <h3>Blue Classic-Modern Kitchen</h3>
+
+        <!-- 1. KAMERA & PROYEKSI -->
+        <div class="control-group">
+            <label>Kamera & Proyeksi</label>
+            <div class="btn-row">
+                <button id="btn-front" type="button">Tampak Depan</button>
+                <button id="btn-top" type="button">Tampak Atas</button>
+            </div>
+            <button id="btn-default" type="button">Reset Perspektif Utama</button>
+        </div>
+
+        <!-- 2. INTERAKSI BUKA / TUTUP MANUAL -->
+        <div class="control-group">
+            <label>Interaksi Buka / Tutup Manual</label>
+            <div class="btn-row">
+                <button id="toggle-fridge" type="button">🚪 Pintu Kulkas</button>
+                <button id="toggle-oven" type="button">🔥 Pintu Oven</button>
+            </div>
+            <div class="btn-row">
+                <button id="toggle-cabinets" type="button">🗄️ Pintu Lemari</button>
+                <button id="toggle-window" type="button">🪟 Buka Jendela</button>
+            </div>
+            <button id="toggle-lamp" type="button" class="btn-secondary">💡 Saklar Lampu Gantung (ON/OFF)</button>
+        </div>
+
+        <!-- 3. TRANSFORMASI BENDA (POSISI, ROTASI, SKALA) -->
+        <div class="control-group">
+            <label>Transformasi Benda (Klik / Pilih)</label>
+            <select id="object-selector">
+                <option value="dining">Set Meja Makan</option>
+                <option value="chair1">Kursi Makan 1 (Depan Kiri)</option>
+                <option value="fridge">Kulkas Retro Biru</option>
+                <option value="pendant">Lampu Gantung</option>
+                <option value="coffee">Mesin Kopi</option>
+                <option value="photo1">Figura Anggota 1</option>
+                <option value="photo2">Figura Anggota 2</option>
+                <option value="photo3">Figura Anggota 3</option>
+            </select>
+
+            <div class="sub-label">Posisi (Geser X / Z / Y)</div>
+            <div class="btn-grid-2">
+                <button id="pos-left" type="button">◀ Kiri</button>
+                <button id="pos-right" type="button">Kanan ▶</button>
+                <button id="pos-up" type="button">▲ Mundur</button>
+                <button id="pos-down" type="button">▼ Maju</button>
+                <button id="pos-rise" type="button">⬆ Naik (+Y)</button>
+                <button id="pos-lower" type="button">⬇ Turun (-Y)</button>
+            </div>
+
+            <div class="sub-label">Rotasi Sumbu Y (<span id="rot-val">0</span>°)</div>
+            <div class="btn-row">
+                <button id="rot-left" type="button">↺ Putar Kiri</button>
+                <button id="rot-right" type="button">↻ Putar Kanan</button>
+            </div>
+
+            <div class="sub-label">Skala Objek (<span id="scale-val">1.0</span>x)</div>
+            <div class="btn-row">
+                <button id="scale-down" type="button">− Perkecil</button>
+                <button id="scale-up" type="button">+ Perbesar</button>
+            </div>
+            <button id="btn-reset-transform" type="button" class="btn-secondary">Reset Posisi & Ukuran Benda</button>
+        </div>
+
+        <!-- 4. PENCAHAYAAN -->
+        <div class="control-group">
+            <label>Pencahayaan & Suasana</label>
+            <button id="btn-mode" type="button">🌙 Mode Malam / ☀️ Siang</button>
+
+            <div class="sub-label">Intensitas Cahaya</div>
+            <input type="range" id="light-intensity" min="0.2" max="2.2" step="0.1" value="1.15">
+
+            <div class="sub-label">Warna Cahaya</div>
+            <input type="color" id="light-color" value="#f8fafc">
+        </div>
+    </div>
+
+    <div id="hint-badge">Klik pintu lemari/kulkas/oven untuk buka-tutup • Drag benda untuk geser</div>
+
+    <script src="app.js"></script>
+</body>
+</html>
